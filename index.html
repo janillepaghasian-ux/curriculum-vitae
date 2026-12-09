@@ -1,0 +1,916 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Janille C. Paghasian | Personal CV</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --pink: #d9879c;
+    --dark: #30272b;
+    --cream: #fffaf6;
+    --soft: #f6e9e9;
+    --muted: #87777c;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+/* NAVIGATION */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 8%;
+    background: var(--cream);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #eadede;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--dark);
+}
+
+.logo span {
+    color: var(--pink);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--pink);
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 28px;
+    color: var(--dark);
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 650px;
+    padding: 90px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    position: relative;
+}
+
+.hero-text {
+    max-width: 550px;
+}
+
+.eyebrow {
+    color: var(--pink);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(55px, 8vw, 100px);
+    line-height: 1.05;
+    margin: 25px 0;
+}
+
+.hero h1 span,
+.section-content h2 span {
+    color: var(--pink);
+}
+
+.hero h3 {
+    margin-bottom: 18px;
+    font-size: 18px;
+}
+
+.hero-text p.description {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 420px;
+}
+
+.main-button {
+    display: inline-block;
+    margin-top: 30px;
+    background: var(--dark);
+    color: white;
+    padding: 15px 25px;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.main-button:hover {
+    background: var(--pink);
+    transform: translateY(-3px);
+}
+
+/* PROFILE IMAGE */
+.photo-frame {
+    width: 300px;
+    height: 380px;
+    padding: 12px;
+    background: var(--soft);
+    transform: rotate(3deg);
+    box-shadow: 15px 15px 0 #e7c7ce;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-label {
+    position: absolute;
+    bottom: -32px;
+    right: 0;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.hero-number {
+    position: absolute;
+    bottom: 30px;
+    right: 8%;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* GENERAL SECTIONS */
+.section {
+    padding: 90px 10%;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 50px;
+    border-top: 1px solid #eadede;
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section-label {
+    color: var(--pink);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    padding-top: 12px;
+}
+
+.section-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.2;
+    margin-bottom: 35px;
+}
+
+/* ABOUT */
+.section-content > p {
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 700px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.info-grid div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.info-grid small {
+    color: var(--pink);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.info-grid strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* EDUCATION */
+.timeline {
+    border-left: 2px solid #e7c7ce;
+    padding-left: 30px;
+}
+
+.timeline article {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.timeline article::before {
+    content: '';
+    position: absolute;
+    left: -37px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    background: var(--pink);
+    border-radius: 50%;
+}
+
+.timeline span {
+    font-size: 11px;
+    color: var(--pink);
+    letter-spacing: 2px;
+}
+
+.timeline h3 {
+    margin: 12px 0;
+    font-size: 21px;
+}
+
+.timeline p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* SKILLS */
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.skill-card {
+    background: var(--soft);
+    padding: 28px;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    background: #f0d9de;
+}
+
+.skill-card b {
+    color: var(--pink);
+    font-size: 12px;
+}
+
+.skill-card h3 {
+    margin: 15px 0 8px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* EXPERIENCE */
+.experience-card {
+    border-left: 3px solid var(--pink);
+    padding: 10px 25px;
+    margin-bottom: 30px;
+}
+
+.experience-card span,
+.project-card span {
+    color: var(--pink);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.experience-card h3 {
+    margin: 12px 0;
+    font-size: 21px;
+}
+
+.experience-card p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.experience-card small {
+    display: block;
+    margin-top: 12px;
+    color: var(--muted);
+}
+
+/* PROJECT */
+.project-card {
+    background: var(--soft);
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 30px;
+    padding: 30px;
+    align-items: center;
+}
+
+.project-visual {
+    min-height: 180px;
+    background: var(--pink);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 35px;
+    font-family: 'Playfair Display', serif;
+}
+
+.project-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin: 15px 0;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.project-card a {
+    display: inline-block;
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: 1px solid var(--pink);
+    padding-bottom: 4px;
+}
+
+/* CONTACT */
+.contact {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.contact > p {
+    color: var(--pink);
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+.contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.2;
+}
+
+.contact a {
+    display: inline-block;
+    color: white;
+    border: 1px solid var(--pink);
+    padding: 14px 25px;
+    text-decoration: none;
+    margin-top: 25px;
+    transition: .3s;
+}
+
+.contact a:hover {
+    background: var(--pink);
+}
+
+/* FOOTER */
+footer {
+    background: var(--dark);
+    color: #b8a7ac;
+    border-top: 1px solid #514349;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width: 850px) {
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 0 5px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 65px 7%;
+    }
+
+    .hero-text p.description {
+        margin: auto;
+    }
+
+    .photo-frame {
+        width: 240px;
+        height: 300px;
+        margin-bottom: 20px;
+    }
+
+    .section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 65px 7%;
+    }
+}
+
+@media(max-width: 550px) {
+
+    .info-grid,
+    .skill-grid,
+    .project-card {
+        grid-template-columns: 1fr;
+    }
+
+    .project-visual {
+        min-height: 130px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 58px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+
+    <a href="#home" class="logo">JP<span>.</span></a>
+
+    <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation" aria-expanded="false">
+        ☰
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+<main>
+
+<section class="hero" id="home">
+
+    <div class="hero-text">
+
+        <p class="eyebrow">CURRICULUM VITAE / 2026</p>
+
+        <h1>
+            Janille C.<br>
+            <span>Paghasian.</span>
+        </h1>
+
+        <h3>Creative Thinker · CICT Student</h3>
+
+        <p class="description">
+            An aspiring IT professional who enjoys learning,
+            exploring technology, and developing creative solutions.
+            I believe that every new skill is an opportunity to grow.
+        </p>
+
+        <a href="#about" class="main-button">
+            Explore My CV ↗
+        </a>
+
+    </div>
+
+    <div class="photo-frame">
+
+        <img src="profile.png.png"
+             alt="Janille Paghasian"
+             onerror="this.style.display='none'; this.parentElement.style.background='#e7c7ce';">
+
+        <span class="photo-label">THE CREATIVE MIND</span>
+
+    </div>
+
+    <div class="hero-number">01 / 06</div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+
+    <div class="section-label">01 — ABOUT ME</div>
+
+    <div class="section-content">
+
+        <h2>
+            A little about<br>
+            <span>who I am.</span>
+        </h2>
+
+        <p>
+            I am Janille C. Paghasian, a student from the
+            College of Information and Communications Technology.
+            I am passionate about learning new skills, improving
+            my knowledge, and exploring opportunities in the
+            field of technology. I enjoy working with others
+            and continuously challenging myself to become better.
+        </p>
+
+        <div class="info-grid">
+
+            <div>
+                <small>FULL NAME</small>
+                <strong>Janille C. Paghasian</strong>
+            </div>
+
+            <div>
+                <small>FIELD</small>
+                <strong>Information Technology</strong>
+            </div>
+
+            <div>
+                <small>EMAIL</small>
+                <strong>your-email@example.com</strong>
+            </div>
+
+            <div>
+                <small>LOCATION</small>
+                <strong>Philippines</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EDUCATION -->
+<section class="section" id="education">
+
+    <div class="section-label">02 — EDUCATION</div>
+
+    <div class="section-content">
+
+        <h2>
+            My academic<br>
+            <span>journey.</span>
+        </h2>
+
+        <div class="timeline">
+
+            <article>
+                <span>2026 — PRESENT</span>
+                <h3>College Education</h3>
+                <p>
+                    College of Information and Communications
+                    Technology (CICT).
+                </p>
+                <p>Course: Add your official course here.</p>
+            </article>
+
+            <article>
+                <span>PREVIOUS YEARS</span>
+                <h3>Senior High School</h3>
+                <p>Add your school name and strand here.</p>
+            </article>
+
+            <article>
+                <span>PREVIOUS YEARS</span>
+                <h3>Junior High School</h3>
+                <p>Add your junior high school name here.</p>
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+
+    <div class="section-label">03 — MY SKILLS</div>
+
+    <div class="section-content">
+
+        <h2>
+            Things I bring<br>
+            <span>to the table.</span>
+        </h2>
+
+        <div class="skill-grid">
+
+            <div class="skill-card">
+                <b>01</b>
+                <h3>Communication</h3>
+                <p>Expressing ideas clearly and effectively.</p>
+            </div>
+
+            <div class="skill-card">
+                <b>02</b>
+                <h3>Customer Service</h3>
+                <p>Providing assistance with patience and respect.</p>
+            </div>
+
+            <div class="skill-card">
+                <b>03</b>
+                <h3>Teamwork</h3>
+                <p>Working collaboratively toward shared goals.</p>
+            </div>
+
+            <div class="skill-card">
+                <b>04</b>
+                <h3>Professionalism</h3>
+                <p>Showing responsibility and dedication.</p>
+            </div>
+
+            <div class="skill-card">
+                <b>05</b>
+                <h3>Leadership</h3>
+                <p>Taking initiative and supporting others.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+
+    <div class="section-label">04 — EXPERIENCE</div>
+
+    <div class="section-content">
+
+        <h2>
+            Experience &<br>
+            <span>involvement.</span>
+        </h2>
+
+        <article class="experience-card">
+
+            <span>STUDENT ORGANIZATION</span>
+
+            <h3>JITP — CICT Community</h3>
+
+            <p>
+                Participated in student organization activities,
+                coordination, meeting preparations, and initiatives
+                that support the CICT student community.
+            </p>
+
+        </article>
+
+        <article class="experience-card">
+
+            <span>WORK EXPERIENCE</span>
+
+            <h3>Summer Office Assistant</h3>
+
+            <p>
+                Assisted with clerical tasks, basic document
+                preparation, office record organization, and
+                communication with different departments.
+            </p>
+
+            <small>
+                Include this entry only if it reflects your actual experience.
+            </small>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+
+    <div class="section-label">05 — MY PROJECT</div>
+
+    <div class="section-content">
+
+        <h2>
+            Ideas into<br>
+            <span>reality.</span>
+        </h2>
+
+        <div class="project-card">
+
+            <div class="project-visual">
+                ÷ × + −
+            </div>
+
+            <div>
+
+                <span>WEB DEVELOPMENT / 2026</span>
+
+                <h3>Personal Calculator</h3>
+
+                <p>
+                    A responsive calculator developed using HTML,
+                    CSS, and JavaScript. It supports basic arithmetic
+                    operations, decimal numbers, and keyboard input.
+                </p>
+
+                <a href="https://YOUR-USERNAME.github.io/my-calculator/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Visit Live Calculator ↗
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+
+    <p>LET'S CONNECT</p>
+
+    <h2>
+        Thank you for<br>
+        visiting my CV.
+    </h2>
+
+    <a href="mailto:your-email@example.com">
+        Contact Me ↗
+    </a>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+
+    <span>© 2026 JANILLE C. PAGHASIAN</span>
+
+    <span>DESIGNED WITH CREATIVITY.</span>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// MOBILE NAVIGATION
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', function() {
+
+    navLinks.classList.toggle('show');
+
+    const isOpen = navLinks.classList.contains('show');
+
+    menuToggle.setAttribute('aria-expanded', isOpen);
+
+    menuToggle.textContent = isOpen ? '×' : '☰';
+
+});
+
+// CLOSE MENU AFTER CLICKING A LINK
+document.querySelectorAll('.nav-links a').forEach(link => {
+
+    link.addEventListener('click', function() {
+
+        navLinks.classList.remove('show');
+
+        menuToggle.setAttribute('aria-expanded', 'false');
+
+        menuToggle.textContent = '☰';
+
+    });
+
+});
+
+// SECTION REVEAL ANIMATION
+const sections = document.querySelectorAll('.section');
+
+if ('IntersectionObserver' in window) {
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add('visible');
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.10
+    });
+
+    sections.forEach(section => {
+        observer.observe(section);
+    });
+
+} else {
+
+    sections.forEach(section => {
+        section.classList.add('visible');
+    });
+
+}
+
+</script>
+
+</body>
+</html>
